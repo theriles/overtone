@@ -1,0 +1,62 @@
+:root {
+	--color-bg: #faf8f4;
+	--color-text: #232220;
+	--color-text-muted: #6b6863;
+	--color-accent: #a8763e;
+	--color-warn: #b8442f;
+	--color-border: #e4dfd6;
+
+	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2.5rem;
+	--space-5: 4rem;
+
+	--size-body: 1.125rem;
+	--size-h1: clamp(3.5rem, 9vw, 6.5rem);
+	--size-lede: clamp(1.35rem, 3vw, 1.85rem);
+
+	/* The keyboard band. One shared PianoKeys instance is a fixed layer pinned
+	   to the middle of the viewport, so every section that shows it has to
+	   leave exactly this much room, in exactly that place — same numbers on
+	   both sides, or the keys land on top of the captions.
+
+	   Height leads and width follows from the keyboard's own aspect ratio, so
+	   a short window shrinks the band rather than squeezing the text around
+	   it. The two width caps come first: on a wide, short window the height
+	   cap wins, on a narrow one the viewport width does. */
+	--piano-height: min(calc(88vw * 476 / 2100), calc(58rem * 476 / 2100), 24svh);
+	--piano-width: calc(var(--piano-height) * 2100 / 476);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	font-size: var(--size-body);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-serif);
+	font-weight: 500;
+	line-height: 1.15;
+	margin: 0;
+}
